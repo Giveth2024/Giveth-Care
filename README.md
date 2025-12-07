@@ -35,15 +35,15 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-Cancer Awareness and Support Web Page
+## Cancer Awareness and Support Web Page
 
 This project is a simple web page built using Next.js with the App Router, Tailwind CSS, React, and Axios. The purpose of the web page is to raise awareness about cancer, provide support to those affected, and inspire hope. It includes a landing section with a banner image, a contact form, and a section that fetches real-time inspirational quotes from a public API.
 
-Project Structure
+## Project Structure
 
 The project uses a clean and beginner-friendly folder structure. The main files are located in the app folder, with the image placed in the public folder for proper loading. Tailwind CSS is used for styling, ensuring a responsive and modern layout with minimal effort. Axios is used to fetch quotes from the ZenQuotes API.
 
-The main files include:
+## The main files include:
 
 layout.js which contains the global layout and metadata including the page title and description
 
@@ -55,25 +55,25 @@ api/quote/route.js which serves as a proxy to fetch quotes from the public API, 
 
 Components like Footer.js which contains a modern footer with colored bars and external link credit
 
-Design and Theme
+## Design and Theme
 
 The design uses a soft red and rose color theme to evoke warmth, hope, and compassion. Red tones are often associated with awareness campaigns and symbolize courage, strength, and love. The background uses a soft rose shade to reduce harsh contrast and make the page easy on the eyes. Text colors use darker rose shades for readability. Buttons and interactive elements use more saturated red or rose tones to draw attention without overwhelming the user.
 
 The layout is modern and simple, with rounded corners, soft shadows, and a centered content structure. The banner image at the top provides a welcoming visual and reinforces the message of hope and community. The colored bars in the footer add a playful and visually appealing accent while keeping the theme consistent.
 
-Contact Form
+## Contact Form
 
 The contact form allows users to input their name, email, and a message. Although no backend is required, the form is fully styled and ready for future integration. Focus effects are added to input fields to improve user experience.
 
-Quotes Section
+## Quotes Section
 
 The quote section fetches real-time inspirational quotes from ZenQuotes API using Axios. A Next.js API route is used as a proxy to bypass CORS restrictions while keeping the frontend-only nature of the project. Users can click a button to load a new quote, and the interface updates dynamically. This section adds interactivity and provides motivational content to visitors.
 
-Responsiveness
+## Responsiveness
 
 Tailwind CSS ensures that the page is responsive. Flexbox and spacing utilities allow content to adapt to different screen sizes. The design works well on mobile, tablet, and desktop without any additional configuration.
 
-Footer
+## Footer
 
 The footer contains a short uplifting message, colored accent bars, and a link crediting the source of the icons. The link uses Next.js Link component to adhere to project rules and opens in a new tab for external navigation.
 
