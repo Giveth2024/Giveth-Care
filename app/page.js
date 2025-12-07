@@ -1,65 +1,113 @@
+"use client";
+
+import { useState } from "react";
+import axios from "axios";
 import Image from "next/image";
+import Footer from "./components/Footer";
 
 export default function Home() {
+  const [quote, setQuote] = useState("");
+  const [author, setAuthor] = useState("");
+
+  const getQuote = async () => {
+    try {
+      const res = await axios.get("/api/quote");
+      const data = res.data[0];
+      setQuote(data.q);
+      setAuthor(data.a);
+    } catch (err) {
+      setQuote("Could not load quote.");
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main className="bg-[#FDF7F9] min-h-screen flex flex-col items-center p-6 space-y-16">
+      
+      {/* Hero Section */}
+      <section className="relative w-full h-dvh rounded-2xl overflow-hidden shadow-lg">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+          src="/family.jpg"
+          alt="Cancer Awareness"
+          fill
+          className="object-cover"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+        <div className="absolute inset-0 bg-linear-to-b from-[#A83279]/70 to-[#FDF7F9]/80 flex flex-col justify-center items-center text-center p-6">
+          <h1 className="text-5xl font-serif font-bold text-white drop-shadow-md">
+            Cancer Awareness & Support
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg text-white mt-4 max-w-2xl drop-shadow-sm">
+            Together we build a community of hope, love, and strength for everyone affected by cancer.
           </p>
+          <button className="mt-6 px-8 py-3 bg-[#F06292] text-white font-semibold rounded-xl shadow-lg hover:bg-[#E91E63] transition">
+            Get Support
+          </button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Feature Cards */}
+      <section className="w-full max-w-6xl grid md:grid-cols-3 gap-8 text-center">
+        <div className="bg-[#F4D7DD] p-6 rounded-2xl shadow-lg hover:shadow-xl transition">
+          <h3 className="text-2xl font-semibold text-[#A83279] mb-2">Awareness</h3>
+          <p className="text-[#444]">Learn about different cancers and how to prevent them early.</p>
         </div>
-      </main>
-    </div>
+        <div className="bg-[#F4D7DD] p-6 rounded-2xl shadow-lg hover:shadow-xl transition">
+          <h3 className="text-2xl font-semibold text-[#A83279] mb-2">Support</h3>
+          <p className="text-[#444]">Join a community that supports patients, families, and caregivers.</p>
+        </div>
+        <div className="bg-[#F4D7DD] p-6 rounded-2xl shadow-lg hover:shadow-xl transition">
+          <h3 className="text-2xl font-semibold text-[#A83279] mb-2">Prevention</h3>
+          <p className="text-[#444]">Adopt healthy habits and stay informed to reduce risk.</p>
+        </div>
+      </section>
+
+      {/* Quote Section */}
+      <section className="w-full max-w-3xl text-center">
+        <h2 className="text-3xl font-semibold text-[#A83279] mb-4">Daily Inspiration</h2>
+        <button
+          onClick={getQuote}
+          className="bg-[#F06292] text-white px-6 py-2 rounded-xl shadow-lg hover:bg-[#E91E63] transition"
+        >
+          Load Quote
+        </button>
+        {quote && (
+          <div className="mt-6 bg-white p-6 rounded-2xl shadow-md border border-[#F4D7DD] animate-fadeIn">
+            <p className="text-lg italic text-[#444]">"{quote}"</p>
+            <p className="text-sm text-[#A83279] mt-2">— {author}</p>
+          </div>
+        )}
+      </section>
+
+      {/* Contact Form */}
+      <section className="w-full max-w-4xl bg-white p-8 rounded-2xl shadow-lg border border-[#F4D7DD]">
+        <h2 className="text-3xl font-semibold mb-6 text-center text-[#A83279]">
+          Contact Us
+        </h2>
+        <form className="grid md:grid-cols-2 gap-6">
+          <input
+            type="text"
+            placeholder="Your Name"
+            className="border p-4 rounded-xl bg-[#FDF7F9] focus:outline-none focus:ring-2 focus:ring-[#F06292]"
+          />
+          <input
+            type="email"
+            placeholder="Email Address"
+            className="border p-4 rounded-xl bg-[#FDF7F9] focus:outline-none focus:ring-2 focus:ring-[#F06292]"
+          />
+          <textarea
+            placeholder="Your Message"
+            className="border p-4 rounded-xl bg-[#FDF7F9] h-32 resize-none focus:outline-none focus:ring-2 focus:ring-[#F06292] md:col-span-2"
+          ></textarea>
+          <button
+            type="button"
+            className="md:col-span-2 bg-[#F06292] text-white py-4 rounded-xl hover:bg-[#E91E63] transition"
+          >
+            Send Message
+          </button>
+        </form>
+      </section>
+
+      {/* Footer */}
+      <Footer />
+    </main>
   );
 }
